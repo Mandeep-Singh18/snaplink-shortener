@@ -1,4 +1,5 @@
 require('dotenv').config();
+const fs = require('fs');
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -14,10 +15,13 @@ app.use(express.json());
 
 // Database Connection
 // Use local mongo by default if env not set, but user mentioned Atlas.
-const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/urlshortener';
+const mongoUri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/urlshortener';
 mongoose.connect(mongoUri)
     .then(() => console.log('MongoDB Connected'))
-    .catch(err => console.error('MongoDB Connection Error:', err));
+    .catch(err => {
+        console.error('MongoDB Connection Error:', err);
+        try { fs.appendFileSync('server_error.log', `${new Date().toISOString()} - Mongo Connect Error: ${err.message}\n`); } catch (e) { }
+    });
 
 // Routes
 app.use('/api', urlRoutes);

@@ -55,3 +55,18 @@ VITE_API_URL=http://localhost:5000/api
 ## 📝 License
 
 This project is open-source and available under the [MIT License](LICENSE).
+
+## 🌍 Deployment Configuration
+
+When deploying to production (Vercel & Render), you must set the following **Environment Variables** in your dashboard settings:
+
+### **Frontend (Vercel)**
+- `VITE_API_URL`: The URL of your backend + `/api`.
+  - Example: `https://your-backend-app.onrender.com/api`
+
+### **Backend (Render)**
+- `MONGO_URI`: Your MongoDB connection string (from Atlas/CosmosDB).
+- `BASE_URL`: The base URL for shortened links (usually where your backend is hosted + `/s`).
+  - Example: `https://your-backend-app.onrender.com/s`
+- `PORT`: `5000` (or leave default if Render assigns one automatically, but code uses 5000 default).
+

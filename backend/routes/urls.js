@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const fs = require('fs');
 const Url = require('../models/Url');
 const generateCode = require('../utils/generateCode');
 
@@ -8,7 +9,6 @@ router.post('/shorten', async (req, res) => {
     try {
         const { longUrl, customAlias, expiresInDays } = req.body;
         if (!longUrl) return res.status(400).json({ error: 'longUrl is required' });
-
         // Basic URL validation
         try {
             new URL(longUrl);
@@ -64,6 +64,7 @@ router.post('/shorten', async (req, res) => {
 
     } catch (err) {
         console.error('Shorten Error:', err);
+        try { fs.appendFileSync('server_error.log', `${new Date().toISOString()} - Shorten Error: ${err.message}\n`); } catch (e) { }
         res.status(500).json({ error: 'Server error' });
     }
 });
