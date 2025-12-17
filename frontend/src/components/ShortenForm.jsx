@@ -15,8 +15,8 @@ const ShortenForm = ({ onUrlShortened }) => {
 
         try {
             // In a real app the base URL would be in .env
-            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-            const res = await axios.post(`${apiUrl}/shorten`, {
+            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+            const res = await axios.post(`${apiUrl}/api/shorten`, {
                 longUrl,
                 customAlias: customAlias.trim() || undefined
             });
